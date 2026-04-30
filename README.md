@@ -19,3 +19,7 @@ the accompanying `test_correctness.py` runs unit tests
 `bench.py` runs a load test and summarizes statistical output
 
 `compare_cdfs.py` collates several cdfs following a particular naming convention
+
+# known bugs
+
+`server_thread_per` races with clients at termination
