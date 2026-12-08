@@ -23,11 +23,11 @@ def wait_for_server(host='127.0.0.1', port=9000, timeout=5.0):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
-            s = socket.socket()
-            s.connect((host, port))
-            s.close()
-            return
-        except (ConnectionRefusedError, OSError):
+            # Bounded connect: an unreachable host (dropped SYNs) would
+            # otherwise block for the kernel's ~2 min TCP connect timeout.
+            with socket.create_connection((host, port), timeout=1.0):
+                return
+        except OSError:  # refused, timed out, unreachable, ...
             time.sleep(0.05)
     raise RuntimeError(f"server at {host}:{port} did not respond within {timeout:.0f}s")
 

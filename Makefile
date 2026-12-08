@@ -15,7 +15,7 @@ server_epoll: server_epoll.c common.h
 server_uring: server_uring.c common.h
 	$(CC) $(CFLAGS) -o $@ $< -luring
 
-test: server_thread_per client
+test: server_thread_per
 	./test_correctness.sh ./server_thread_per
 
 deploy: server_thread_per server_thread_pool server_epoll server_uring
